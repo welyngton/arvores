@@ -61,7 +61,7 @@ for (const r of ROUTES) {
   }
   html += `<li><a href="#/${r.path}" data-path="${r.path}">${r.icon ? `<span class="ico">${r.icon}</span>` : ''}${r.title}</a></li>`;
 }
-nav.innerHTML = html + '</ul><p class="nav-foot">Trabalho de graduação · BCC/UFPR · prof. André Guedes</p>';
+nav.innerHTML = html + '</ul><p class="nav-foot">Trabalho de Algoritmos e Estruturas de Dados III · BCC/UFPR · 2008</p>';
 
 menuBtn.addEventListener('click', () => {
   const open = document.body.classList.toggle('nav-open');

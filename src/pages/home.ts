@@ -50,7 +50,7 @@ export function mountHome(root: HTMLElement) {
         <h1>Árvores: aprenda vendo</h1>
         <p class="lead">Um laboratório interativo de <b>árvores</b> e de <b>algoritmos e estruturas de dados</b> baseados nelas. Cada
         operação é animada passo a passo, com o pseudocódigo destacado e implementações em <b>C, C++, Java, Python e TypeScript</b>.</p>
-        <p>Nasceu de um trabalho de graduação: um <a href="#/indice">índice de palavras feito com trie</a>, cujo
+        <p>Nasceu de um trabalho de Algoritmos e Estruturas de Dados III (UFPR, 2008): um <a href="#/indice">índice de palavras feito com trie</a>, cujo
         <a href="#/original">código original em C</a> está disponível aqui. Você pode enviar seus próprios textos para indexar.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#/trie">Começar pela trie</a>

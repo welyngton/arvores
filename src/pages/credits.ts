@@ -4,6 +4,8 @@
 
 export const AUTHORS = ['Welyngton Jose Vinicius Dal Pra', 'Ricardo Veiga da Fonseca'];
 export const PROFESSOR = 'André Guedes';
+export const COURSE = 'Algoritmos e Estruturas de Dados III';
+export const YEAR = '2008';
 export const PROGRAM = 'Bacharelado em Ciência da Computação (BCC), Universidade Federal do Paraná (UFPR)';
 
 export const CREDITS_HTML = `
@@ -17,8 +19,8 @@ export const CREDITS_HTML = `
       <div>
         <h3>Professor</h3>
         <ul><li>${PROFESSOR}</li></ul>
-        <h3>Curso</h3>
-        <ul><li>${PROGRAM}</li></ul>
+        <h3>Disciplina</h3>
+        <ul><li>${COURSE}</li><li>${PROGRAM}</li><li>${YEAR}</li></ul>
       </div>
     </div>
     <p class="muted">O trabalho original é um índice de palavras com trie, escrito em C: os programas <code>insere</code> e <code>busca</code>.</p>

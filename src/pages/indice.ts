@@ -137,7 +137,7 @@ export function mountIndice(root: HTMLElement) {
     </section>
 
     <section>
-      <h2>4. As bases gravadas pelo programa original</h2>
+      <h2>4. As bases gravadas pelo programa original (2008)</h2>
       <p>O trabalho trazia dois arquivos binários gerados pelo programa: <code>base</code> e <code>felipe</code>. Eles foram lidos aqui, byte a
         byte, com o mesmo formato da struct (604 bytes por nó: 26 inteiros e 10 nomes de 50 caracteres).</p>
       <div class="group"><button class="load-base primary">Ler “base”</button><button class="load-feli">Ler “felipe”</button></div>
