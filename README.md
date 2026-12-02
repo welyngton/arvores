@@ -27,8 +27,8 @@ armazenamento local do próprio navegador.
 
 ## Trabalho original
 
-O projeto parte de um trabalho de graduação do Bacharelado em Ciência da Computação da **UFPR**, orientado pelo professor
-**André Guedes**: um índice de palavras em C. O programa `insere` lê um arquivo de texto e insere cada palavra (com 5
+O projeto parte de um trabalho da disciplina **Algoritmos e Estruturas de Dados III** do Bacharelado em Ciência da
+Computação da **UFPR** (2008), ministrada pelo professor **André Guedes**: um índice de palavras em C. O programa `insere` lê um arquivo de texto e insere cada palavra (com 5
 letras ou mais) numa trie gravada em disco, anotando até 10 nomes de arquivo por palavra; o programa `busca` recebe um
 prefixo e lista os arquivos com palavras que começam com ele.
 
