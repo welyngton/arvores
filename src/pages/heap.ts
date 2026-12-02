@@ -154,7 +154,7 @@ export function mountHeap(root: HTMLElement) {
       <h2>Para entender</h2>
       <div class="cards">
         <div class="card"><h3>Fila de prioridade</h3><p>O heap é a implementação clássica de fila de prioridade: inserir e extrair o
-          mínimo custam <b>O(log n)</b>; consultar o mínimo, <b>O(1)</b>. É o heap usado no algoritmo de <a href="#/agm">Prim</a> e no de Dijkstra.</p></div>
+          mínimo custam <b>O(log n)</b>; consultar o mínimo, <b>O(1)</b>. É a base das filas de prioridade e do heapsort.</p></div>
         <div class="card"><h3>Construção em O(n)</h3><p>Descer os elementos do último pai até a raiz custa O(n) no total, mais barato do que
           inserir um a um (O(n log n)).</p></div>
         <div class="card"><h3>Heapsort</h3><p>Construa o heap e extraia o mínimo n vezes: ordenação em <b>O(n log n)</b> sem memória extra.</p></div>

@@ -1,19 +1,17 @@
 // Ponto de entrada: menu lateral, tema claro/escuro e roteamento por hash
-// (#/bfs, #/abb, ...). O roteamento por hash funciona no GitHub Pages sem
+// (#/trie, #/abb, ...). O roteamento por hash funciona no GitHub Pages sem
 // configuração extra de servidor.
 
 import './style.css';
 import { mountAbout } from './pages/about';
 import { mountAvl } from './pages/avl';
-import { mountBfs } from './pages/bfs';
 import { mountBst } from './pages/bst';
-import { mountDfs } from './pages/dfs';
-import { mountGraphs } from './pages/graphs';
 import { mountHeap } from './pages/heap';
 import { mountHome } from './pages/home';
-import { mountMst } from './pages/mst';
+import { mountIndice } from './pages/indice';
 import { mountOriginal } from './pages/original';
 import { mountTraversal } from './pages/traversal';
+import { mountTrie } from './pages/trie';
 
 type Mount = (root: HTMLElement) => (() => void) | void;
 
@@ -21,15 +19,13 @@ interface Route { path: string; title: string; mount: Mount; group: string; icon
 
 const ROUTES: Route[] = [
   { path: '', title: 'Início', mount: mountHome, group: 'Fundamentos' },
-  { path: 'grafos', title: 'Grafos: representação e operações', mount: mountGraphs, group: 'Grafos e suas árvores' },
-  { path: 'bfs', title: 'Busca em Largura', mount: mountBfs, group: 'Grafos e suas árvores', icon: '★' },
-  { path: 'dfs', title: 'Busca em Profundidade', mount: mountDfs, group: 'Grafos e suas árvores' },
-  { path: 'agm', title: 'Árvore Geradora Mínima', mount: mountMst, group: 'Grafos e suas árvores' },
-  { path: 'abb', title: 'Árvore Binária de Busca', mount: mountBst, group: 'Estruturas de dados' },
-  { path: 'percursos', title: 'Percursos', mount: mountTraversal, group: 'Estruturas de dados' },
-  { path: 'avl', title: 'Árvore AVL', mount: mountAvl, group: 'Estruturas de dados' },
-  { path: 'heap', title: 'Heap binário', mount: mountHeap, group: 'Estruturas de dados' },
-  { path: 'original', title: 'Código original em C (2009)', mount: mountOriginal, group: 'Trabalho original', icon: '📜' },
+  { path: 'abb', title: 'Árvore Binária de Busca', mount: mountBst, group: 'Árvores binárias' },
+  { path: 'percursos', title: 'Percursos', mount: mountTraversal, group: 'Árvores binárias' },
+  { path: 'avl', title: 'Árvore AVL', mount: mountAvl, group: 'Árvores binárias' },
+  { path: 'heap', title: 'Heap binário', mount: mountHeap, group: 'Árvores binárias' },
+  { path: 'trie', title: 'Trie (árvore de prefixos)', mount: mountTrie, group: 'Árvores de palavras', icon: '★' },
+  { path: 'indice', title: 'Índice de textos', mount: mountIndice, group: 'Árvores de palavras' },
+  { path: 'original', title: 'Código original em C', mount: mountOriginal, group: 'Trabalho original', icon: '📜' },
   { path: 'sobre', title: 'Sobre e créditos', mount: mountAbout, group: 'Trabalho original' },
 ];
 
@@ -43,7 +39,7 @@ app.innerHTML = `
       <line x1="16" y1="7" x2="8" y2="17"/><line x1="16" y1="7" x2="24" y2="17"/><line x1="8" y1="17" x2="5" y2="26"/><line x1="8" y1="17" x2="12" y2="26"/></g>
       <g fill="currentColor"><circle cx="16" cy="7" r="4"/><circle cx="8" cy="17" r="3.5"/><circle cx="24" cy="17" r="3.5"/><circle cx="5" cy="26" r="3"/><circle cx="12" cy="26" r="3"/></g></svg>
     </span>Árvores</a>
-    <a class="orig-link" href="#/original" title="Código original em C do trabalho de 2009">📜 Código original (C)</a>
+    <a class="orig-link" href="#/original" title="Código original em C do trabalho">📜 Código original (C)</a>
     <button class="theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">◐</button>
   </header>
   <nav class="sidebar" aria-label="Navegação principal"></nav>
@@ -65,7 +61,7 @@ for (const r of ROUTES) {
   }
   html += `<li><a href="#/${r.path}" data-path="${r.path}">${r.icon ? `<span class="ico">${r.icon}</span>` : ''}${r.title}</a></li>`;
 }
-nav.innerHTML = html + '</ul><p class="nav-foot">Trabalho de Algoritmos e Teoria dos Grafos · BCC/UFPR · 2009</p>';
+nav.innerHTML = html + '</ul><p class="nav-foot">Trabalho de graduação · BCC/UFPR · prof. André Guedes</p>';
 
 menuBtn.addEventListener('click', () => {
   const open = document.body.classList.toggle('nav-open');

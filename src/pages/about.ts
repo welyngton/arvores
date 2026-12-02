@@ -8,8 +8,8 @@ export function mountAbout(root: HTMLElement) {
       <h1>Sobre</h1>
       <div class="intro">
         <p><b>Árvores</b> é um aplicativo educacional que roda inteiramente no navegador, sem servidor, para ensinar e demonstrar
-        algoritmos sobre árvores. Ele revisita o trabalho de graduação de 2009 sobre Busca em Largura e amplia o tema para outras
-        árvores importantes em computação.</p>
+        árvores e seus algoritmos. Ele revisita um trabalho de graduação, um índice de palavras feito com <b>trie</b> em C, e amplia o
+        tema para outras árvores importantes em estruturas de dados.</p>
       </div>
     </header>
 
@@ -17,9 +17,11 @@ export function mountAbout(root: HTMLElement) {
 
     <section>
       <h2>O código original</h2>
-      <p>O plugin em C de 2009 está preservado na pasta <code>trabalho-original/</code> do repositório e pode ser lido, com explicação
-      trecho a trecho, na página <a href="#/original">Trabalho original</a>. Ele também aparece como aba <b>“C original (2009)”</b>
-      ao lado das implementações modernas na página <a href="#/bfs">Busca em Largura</a>.</p>
+      <p>O código em C está preservado na pasta <code>trabalho-original/</code> do repositório e pode ser lido, com explicação
+      trecho a trecho, na página <a href="#/original">Código original</a>. A página <a href="#/indice">Índice de textos</a> refaz o mesmo
+      programa no navegador, aceitando textos digitados, colados ou abertos do seu computador.</p>
+      <p>O conteúdo de grafos que existia aqui antes (busca em largura, busca em profundidade, árvore geradora mínima) foi para o
+      repositório <a href="https://github.com/welyngton/grafos" target="_blank" rel="noopener">welyngton/grafos</a>.</p>
     </section>
 
     <section>

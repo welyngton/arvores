@@ -48,22 +48,22 @@ export function mountHome(root: HTMLElement) {
     <header class="hero">
       <div class="hero-text">
         <h1>Árvores: aprenda vendo</h1>
-        <p class="lead">Um laboratório interativo de <b>árvores</b> em estruturas de dados e teoria dos grafos. Cada algoritmo é
-        animado passo a passo, com o pseudocódigo destacado e implementações em <b>C, C++, Java, Python e TypeScript</b>.</p>
-        <p>Nasceu de um trabalho de graduação de 2009 sobre <a href="#/bfs">Busca em Largura</a>, cujo
-        <a href="#/original">código original em C</a> está disponível aqui.</p>
+        <p class="lead">Um laboratório interativo de <b>árvores</b> e de <b>algoritmos e estruturas de dados</b> baseados nelas. Cada
+        operação é animada passo a passo, com o pseudocódigo destacado e implementações em <b>C, C++, Java, Python e TypeScript</b>.</p>
+        <p>Nasceu de um trabalho de graduação: um <a href="#/indice">índice de palavras feito com trie</a>, cujo
+        <a href="#/original">código original em C</a> está disponível aqui. Você pode enviar seus próprios textos para indexar.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#/bfs">Começar pela Busca em Largura</a>
-          <a class="btn" href="#/original">Ver o código original (2009)</a>
+          <a class="btn primary" href="#/trie">Começar pela trie</a>
+          <a class="btn" href="#/indice">Indexar meus textos</a>
         </div>
       </div>
     </header>
 
     <section>
       <h2>O que é uma árvore?</h2>
-      <p>Em teoria dos grafos, uma <b>árvore</b> é um grafo <b>conexo</b> e <b>sem ciclos</b>. Isso equivale a dizer que existe
-      exatamente <b>um caminho</b> entre quaisquer dois vértices, e que uma árvore com <i>n</i> vértices tem <i>n − 1</i> arestas.</p>
-      <p>Em estruturas de dados, costumamos escolher um vértice especial, a <b>raiz</b>, e desenhar a árvore "de cabeça para baixo".
+      <p>Uma <b>árvore</b> organiza dados de forma <b>hierárquica</b>: cada elemento (um <b>nó</b>) tem no máximo um pai, e existe
+      exatamente <b>um caminho</b> da <b>raiz</b> até qualquer nó. Uma árvore com <i>n</i> nós tem <i>n − 1</i> ligações, e costumamos
+      desenhá-la "de cabeça para baixo", com a raiz no topo.
       Clique em um nó abaixo para ver os termos usados.</p>
       <div class="term-grid">
         <div class="stage term-stage"></div>
@@ -74,15 +74,13 @@ export function mountHome(root: HTMLElement) {
     <section>
       <h2>O que você encontra aqui</h2>
       <div class="cards links">
-        <a class="card" href="#/grafos"><h3>Grafos</h3><p>Matriz e lista de adjacência ao vivo; inserir, remover, vizinhos e grau.</p></a>
-        <a class="card" href="#/bfs"><h3>Busca em Largura ★</h3><p>O algoritmo do trabalho original. Fila, níveis e a árvore BFS.</p></a>
-        <a class="card" href="#/dfs"><h3>Busca em Profundidade</h3><p>Pilha, recursão, tempos de descoberta e a árvore DFS.</p></a>
-        <a class="card" href="#/agm"><h3>Árvore Geradora Mínima</h3><p>Prim e Kruskal em grafos com pesos que você mesmo edita.</p></a>
         <a class="card" href="#/abb"><h3>Árvore Binária de Busca</h3><p>Busca, inserção e remoção (com sucessor) animadas.</p></a>
         <a class="card" href="#/percursos"><h3>Percursos</h3><p>Pré-ordem, em-ordem, pós-ordem e por nível.</p></a>
         <a class="card" href="#/avl"><h3>Árvore AVL</h3><p>Fatores de balanceamento e rotações simples e duplas.</p></a>
         <a class="card" href="#/heap"><h3>Heap binário</h3><p>A árvore completa guardada num vetor; sobe, desce e constrói.</p></a>
-        <a class="card" href="#/original"><h3>Trabalho original</h3><p>O plugin em C de 2009, com explicação linha a linha.</p></a>
+        <a class="card" href="#/trie"><h3>Trie ★</h3><p>Árvore de prefixos: inserir, buscar, listar por prefixo e remover palavras.</p></a>
+        <a class="card" href="#/indice"><h3>Índice de textos</h3><p>O trabalho original no navegador: envie textos e busque palavras por prefixo.</p></a>
+        <a class="card" href="#/original"><h3>Código original</h3><p>O programa em C com explicação trecho a trecho e observações de revisão.</p></a>
       </div>
     </section>
 
@@ -90,7 +88,8 @@ export function mountHome(root: HTMLElement) {
       <h2>Como usar</h2>
       <ul class="howto">
         <li>Use os botões <b>⏮ ◀ ▶ ▶| ⏭</b> ou o teclado (<kbd>←</kbd> <kbd>→</kbd> <kbd>espaço</kbd>) para navegar pelos passos.</li>
-        <li>Nas páginas de grafos você pode <b>editar o grafo</b>: criar vértices, ligar arestas, arrastar e mudar pesos.</li>
+        <li>Digite valores ou palavras na barra de ferramentas de cada página, ou monte exemplos prontos.</li>
+        <li>No <a href="#/indice">Índice de textos</a> você cola, digita ou abre arquivos <code>.txt</code> como fonte; nada sai do navegador.</li>
         <li>A linha do pseudocódigo executada em cada passo fica destacada.</li>
         <li>Abaixo de cada animação há o código completo em várias linguagens, pronto para copiar.</li>
       </ul>

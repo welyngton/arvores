@@ -1,9 +1,9 @@
 // Créditos do trabalho original, compartilhados pelas páginas
-// "Trabalho original" e "Sobre".
+// "Código original" e "Sobre". Os nomes são escritos sem acentos, a pedido
+// do autor.
 
-export const AUTHORS = ['Welyngton Jose Vinicius Dal Pra', 'Ricardo Veiga da Fonseca', 'Rafael Rotelok'];
+export const AUTHORS = ['Welyngton Jose Vinicius Dal Pra', 'Ricardo Veiga da Fonseca'];
 export const PROFESSOR = 'André Guedes';
-export const COURSE = 'Algoritmos e Teoria dos Grafos';
 export const PROGRAM = 'Bacharelado em Ciência da Computação (BCC), Universidade Federal do Paraná (UFPR)';
 
 export const CREDITS_HTML = `
@@ -17,10 +17,9 @@ export const CREDITS_HTML = `
       <div>
         <h3>Professor</h3>
         <ul><li>${PROFESSOR}</li></ul>
-        <h3>Disciplina</h3>
-        <ul><li>${COURSE}</li><li>${PROGRAM}</li><li>2009</li></ul>
+        <h3>Curso</h3>
+        <ul><li>${PROGRAM}</li></ul>
       </div>
     </div>
-    <p class="muted">O trabalho foi escrito como plugin do programa <i>Grafo</i> (editor de grafos de Murilo V. G. da Silva, Oliver M. van Kaick
-      e Ulisses C. Pereira, licença GPL).</p>
+    <p class="muted">O trabalho original é um índice de palavras com trie, escrito em C: os programas <code>insere</code> e <code>busca</code>.</p>
   </section>`;
