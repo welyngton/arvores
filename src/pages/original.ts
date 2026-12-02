@@ -13,7 +13,9 @@ import { CREDITS_HTML } from './credits';
 
 const REPO = 'https://github.com/welyngton/arvores/tree/main/trabalho-original';
 
-const FILES: { name: string; code: string; c: boolean; about: string }[] = [
+export interface OrigFile { name: string; code: string; c: boolean; about: string }
+
+const FILES: OrigFile[] = [
   { name: 'bib_trie.h', code: bibH, c: true, about: 'A struct do nó da trie e os protótipos das funções.' },
   { name: 'bib_trie.c', code: bibC, c: true, about: 'A biblioteca: carregar e gravar a base, quebrar o texto em palavras, inserir, imprimir e buscar.' },
   { name: 'insere_trie.c', code: insereC, c: true, about: 'Programa <code>insere</code>: <code>./insere base arquivo.txt</code>.' },
@@ -87,37 +89,47 @@ export function mountOriginal(root: HTMLElement) {
     <section class="code-section">
       <h2>Arquivos</h2>
       <div class="code-panel orig-files">
-        <div class="tabs" role="tablist">${FILES.map((f, i) => `<button role="tab" data-i="${i}">${f.name}</button>`).join('')}
-          <a class="btn" href="${REPO}" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
-        <div class="code-note"></div>
-        <button class="copy-btn">Copiar</button>
-        <pre class="numbered"><code class="hljs"></code></pre>
+        ${filePanelHtml(FILES, REPO)}
       </div>
       <p class="muted">Os executáveis compilados (<code>insere</code>, <code>busca</code>) e os <code>.o</code> do arquivo enviado não foram incluídos
         no repositório; as bases binárias <code>base</code> e <code>felipe</code> sim, e podem ser lidas na página <a href="#/indice">Índice de textos</a>.</p>
     </section>
   `;
 
-  const panel = root.querySelector<HTMLElement>('.orig-files')!;
+  filePanel(root.querySelector<HTMLElement>('.orig-files')!, FILES, 1);
+}
+
+/** HTML interno do painel de arquivos (abas + nota + código numerado). */
+export function filePanelHtml(files: OrigFile[], repo: string): string {
+  return `<div class="tabs" role="tablist">${files.map((f, i) => `<button role="tab" data-i="${i}">${f.name}</button>`).join('')}
+          <a class="btn" href="${repo}" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+        <div class="code-note"></div>
+        <button class="copy-btn">Copiar</button>
+        <pre class="numbered"><code class="hljs"></code></pre>`;
+}
+
+/** Liga as abas do painel de arquivos e mostra o arquivo `first`. */
+export function filePanel(panel: HTMLElement, files: OrigFile[], first = 0) {
   const codeEl = panel.querySelector<HTMLElement>('code')!;
   const note = panel.querySelector<HTMLElement>('.code-note')!;
   const copy = panel.querySelector<HTMLButtonElement>('.copy-btn')!;
-  let cur = 1;
+  let cur = first;
   const show = (i: number) => {
     cur = i;
-    const f = FILES[i];
+    const f = files[i];
+    const code = f.code.replace(/\r/g, '').trimEnd();
     panel.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.i) === i)));
     codeEl.className = f.c ? 'hljs language-c' : 'hljs';
-    codeEl.innerHTML = numbered(f.c ? highlight(f.code.trimEnd(), 'c') : esc(f.code.trimEnd()));
+    codeEl.innerHTML = numbered(f.c ? highlight(code, 'c') : esc(code));
     note.innerHTML = f.about;
   };
   panel.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
   copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(FILES[cur].code); copy.textContent = 'Copiado!'; }
+    try { await navigator.clipboard.writeText(files[cur].code.replace(/\r/g, '')); copy.textContent = 'Copiado!'; }
     catch { copy.textContent = 'Não foi possível copiar'; }
     setTimeout(() => (copy.textContent = 'Copiar'), 1500);
   });
-  show(1);
+  show(first);
 }
 
 /** Envolve cada linha do HTML destacado num span numerado (via CSS). */

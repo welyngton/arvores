@@ -528,3 +528,19 @@ textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .orig-out { margin-top: 0.8rem; }
 .orig-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .orig-stage { min-height: 240px; }
+
+/* ===================== tabela hash ===================== */
+.node.cell rect { fill: var(--surface); }
+.node.cell.empty rect { fill: var(--surface-2); stroke-dasharray: 4 3; }
+.node.cell .node-label { font-size: 0.72rem; }
+.node.cell.current rect { fill: var(--n-current); stroke: var(--n-current-stroke); stroke-width: 3.5; }
+.node.cell.path rect { fill: var(--n-path); stroke: var(--n-path-stroke); }
+.node.cell.new rect { fill: var(--n-new); stroke: var(--n-new-stroke); stroke-width: 3.5; }
+.node.cell.found rect { fill: var(--n-found); stroke: var(--n-found-stroke); stroke-width: 3.5; }
+.node.cell.remove rect { fill: var(--n-remove); stroke: var(--n-remove-stroke); stroke-width: 3.5; }
+.node.ghost .node-label { font-size: 0.72rem; }
+.exp-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; margin-bottom: 0.8rem; }
+@media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; } }
+.exp-grid textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; }
+.exp-p { width: 9em; }
+.cmp-table td:first-child { font-weight: 600; white-space: nowrap; }

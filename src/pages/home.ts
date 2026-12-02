@@ -80,6 +80,7 @@ export function mountHome(root: HTMLElement) {
         <a class="card" href="#/heap"><h3>Heap binário</h3><p>A árvore completa guardada num vetor; sobe, desce e constrói.</p></a>
         <a class="card" href="#/trie"><h3>Trie ★</h3><p>Árvore de prefixos: inserir, buscar, listar por prefixo e remover palavras.</p></a>
         <a class="card" href="#/indice"><h3>Índice de textos</h3><p>O trabalho original no navegador: envie textos e busque palavras por prefixo.</p></a>
+        <a class="card" href="#/hash"><h3>Tabela hash</h3><p>Endereçamento aberto com rehash linear, comparada com a trie (Trabalho 3).</p></a>
         <a class="card" href="#/original"><h3>Código original</h3><p>O programa em C com explicação trecho a trecho e observações de revisão.</p></a>
       </div>
     </section>
