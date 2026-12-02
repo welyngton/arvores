@@ -3,6 +3,8 @@
 // do autor.
 
 export const AUTHORS = ['Welyngton Jose Vinicius Dal Pra', 'Ricardo Veiga da Fonseca'];
+/** Autores do Trabalho 3 (tabela hash), na ordem do README original. */
+export const HASH_AUTHORS = ['Rafael Rotelok', 'Ricardo Veiga da Fonseca', 'Welyngton Jose Vinicius Dal Pra'];
 export const PROFESSOR = 'André Guedes';
 export const COURSE = 'Algoritmos e Estruturas de Dados III';
 export const YEAR = '2008';

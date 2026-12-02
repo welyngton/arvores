@@ -1,0 +1,93 @@
+Algoritmos e Estruturas de Dados III:
+		Trabalho 3 - Implementacao de uma tabela hash de enderecamento aberto.
+
+Professor:
+		Andre Guedes
+
+Alunos:
+		Rafael Rotelok				- GRR20053337
+		Ricardo Veiga da Fonseca	- GRR20053499
+		Welyngton Jose Vinicius Dal Pra		- GRR20054107
+
+Instalacao:
+		Na pasta do trabalho digite:
+			$> make
+
+Desinstalacao:
+		Na pasta do trabalho digite:
+			$> make clean
+
+Arquivos gerados:
+		Makefile	-> instalador e desinstalador do programa
+		main.c		-> contem o menu principal do programa
+		main.h		-> arquivo com as bibliotecas utilizadas
+		bib.c		-> contem as funcoes do programa
+		bibi.h		-> possui a definicao da estrutura e tamanho da tabela e cabecalhos.
+		
+Execucao:
+		Na pasta do trabalho digite:
+			$> ./hashing "arquivo_de_registro" [< "arquivo_de_consulta"]
+
+Estrutura de dados:
+		Foi utilizado um vetor estatico como tabela, pois nao ha ampliacao da tabela quando ela enche. Cada indice armazena um struct.
+
+
+
+			+---------+		I = Indice da tabela
+	   		|(I)STRUCT|				
+ ###  		+---------+				 +--------------------+			 
+#	#		|(I)	  |				 |-> Chave			  |			 
+# U	# --->	+---------+				 |-> Registro		  |	
+#   #		|(I)	  |		STRUCT=  |-> Estado			  |		
+ ###		+---------+ 			 |-> Colisoes Parciais|
+			|(I)	  |				 +--------------------+
+			+---------+
+			|(I)	  |     U = Universo de chaves possiveis
+			+---------+
+
+Funcionamento:
+		A partir do arquivo de registro, serao lidas todas as chaves, que passam por uma funcao hashing e, caso nao haja colisao, sao armazenadas em um vetor de estruturas a chave, o registro, o estado ('0' para vazio, '-1' para ocupado) e o numero de colisoes que ocorrerem naquele indice. Ocorrendo colisao eh realizado um rehash linear(i+1) e o indice eh armazenado na primeira posicao vazia depois da ocupada em que houve colisao.
+
+Funcao hashing:
+		A funcao utilizada pega a string da chave de 100 posicoes e multiplica um contador por um numero primo pre-definido, depois soma o resultado com o valor ASCII da posicao corrente da chave. Entao esse resultado eh dividido pelo tamanho da tabela e o resto eh armazenado no contador e o processo eh repetido.
+		Essa funcao foi utilizada por garantir um bom espalhamento das chaves na tabela e o numero 131 era o melhor primo em relacao ao tamanho da tabela.
+        [Foi utilizado um "i %= TAM_TAB" dentro do "for" para nao ocorrer "mod" de um numero muito grande (long long int) na hora do return.]
+
+Funcoes utilizadas no programa: 
+		Inic_Hash()
+			Inicializa toda a tabela como 'vazia'.
+
+		Vazio()
+			Testa se um indice esta vazio ou nao.
+
+		Funcao_Hash()
+			Calcula um indice para guardar a chave e o registro na tabela.
+
+		Insere()
+			Insere uma chave na tabela por meio da funcao hashing, havendo colisao sera percorrido todo o vetor ateh encontrar uma posicao vazia para armazenar o registro.
+
+		Busca_Chave()
+			Busca um elemento a partir da posicao retornada na funcao hashing ateh encontra-lo ou ateh percorrer um numero de indices igual ao numero de elementos na tabela.
+
+		Retorna_Colis_Parcial()
+			Retorna o numero de colisoes numa posicao.
+
+		Retorna_Colis_Total()
+			Retorna o numero de colisoes total somando as colisoes de todas as posicoes.
+
+		Imprime_Tabela()
+			Imprime toda a tabela marcando as posicoes vazias.
+
+		Imprime_Chave()
+			Imprime o registro associado a chave, passada como argumento, caso nao tenha encontrado o registro imprime a chave seguido da palavra ":AUSENTE".
+		
+		Imprime_Colis()
+			Imprime o numero parcial e total de colisoes.
+
+		Leitura_Arquivo_Registros()
+			Abre e le um arquivo de registro e chama a funcao Insere() para inserir os dados lidos na tabela.
+
+		Leitura_Stdin()
+            Le da entrada padrao um conjunto de chaves e procura na tabela se existem tais elementos.
+			
+Bugs conhecidos: Nao aceita acentuacao nos textos analisados.

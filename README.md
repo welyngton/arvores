@@ -20,7 +20,9 @@ destacado e implementações em **C, C++, Java, Python e TypeScript**.
 | Heap binário | Árvore completa guardada em vetor: inserir, extrair mínimo, construir em O(n) |
 | **Trie (árvore de prefixos)** ★ | Inserir, buscar, listar palavras por prefixo e remover |
 | **Índice de textos** | O trabalho original no navegador: o usuário envia textos (digitados, colados ou arquivos `.txt`), as palavras vão para uma trie e a busca por prefixo mostra as palavras e os textos onde aparecem. Mostra também a trie como vetor, como no C, e lê as bases binárias gravadas pelo programa original |
-| Código original em C | Os arquivos do trabalho, com explicação trecho a trecho e observações de revisão |
+| Tabela hash (comparação) | Endereçamento aberto com rehash linear, com a função hash do Trabalho 3; comparação com a trie e experimento de colisões |
+| Código original: trie | Os arquivos do trabalho da trie, com explicação trecho a trecho e observações de revisão |
+| Código original: hash | Os arquivos do Trabalho 3 (tabela hash), com explicação e observações de revisão |
 
 Nenhum texto enviado sai do navegador: a indexação é feita localmente e os textos ficam guardados apenas no
 armazenamento local do próprio navegador.
@@ -39,7 +41,11 @@ Autores do trabalho original:
 
 Professor: André Guedes
 
-O código original está preservado em [`trabalho-original/`](trabalho-original/) (os executáveis compilados e os `.o` não
+Também está incluído o **Trabalho 3** da mesma disciplina, uma tabela hash de endereçamento aberto em C, de Rafael
+Rotelok, Ricardo Veiga da Fonseca e Welyngton Jose Vinicius Dal Pra, preservado em [`trabalho-hash/`](trabalho-hash/).
+Não é uma árvore, mas aparece como comparação com a trie para guardar e buscar palavras.
+
+O código original da trie está preservado em [`trabalho-original/`](trabalho-original/) (os executáveis compilados e os `.o` não
 foram incluídos) e também pode ser lido no próprio aplicativo, na página **Código original em C**.
 
 ## Como rodar localmente

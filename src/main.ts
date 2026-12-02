@@ -7,9 +7,11 @@ import { mountAbout } from './pages/about';
 import { mountAvl } from './pages/avl';
 import { mountBst } from './pages/bst';
 import { mountHeap } from './pages/heap';
+import { mountHash } from './pages/hash';
 import { mountHome } from './pages/home';
 import { mountIndice } from './pages/indice';
 import { mountOriginal } from './pages/original';
+import { mountOriginalHash } from './pages/originalhash';
 import { mountTraversal } from './pages/traversal';
 import { mountTrie } from './pages/trie';
 
@@ -23,10 +25,12 @@ const ROUTES: Route[] = [
   { path: 'percursos', title: 'Percursos', mount: mountTraversal, group: 'Árvores binárias' },
   { path: 'avl', title: 'Árvore AVL', mount: mountAvl, group: 'Árvores binárias' },
   { path: 'heap', title: 'Heap binário', mount: mountHeap, group: 'Árvores binárias' },
-  { path: 'trie', title: 'Trie (árvore de prefixos)', mount: mountTrie, group: 'Árvores de palavras', icon: '★' },
-  { path: 'indice', title: 'Índice de textos', mount: mountIndice, group: 'Árvores de palavras' },
-  { path: 'original', title: 'Código original em C', mount: mountOriginal, group: 'Trabalho original', icon: '📜' },
-  { path: 'sobre', title: 'Sobre e créditos', mount: mountAbout, group: 'Trabalho original' },
+  { path: 'trie', title: 'Trie (árvore de prefixos)', mount: mountTrie, group: 'Busca de palavras', icon: '★' },
+  { path: 'indice', title: 'Índice de textos', mount: mountIndice, group: 'Busca de palavras' },
+  { path: 'hash', title: 'Tabela hash (comparação)', mount: mountHash, group: 'Busca de palavras' },
+  { path: 'original', title: 'Código original: trie', mount: mountOriginal, group: 'Trabalhos originais', icon: '📜' },
+  { path: 'original-hash', title: 'Código original: hash', mount: mountOriginalHash, group: 'Trabalhos originais', icon: '📜' },
+  { path: 'sobre', title: 'Sobre e créditos', mount: mountAbout, group: 'Trabalhos originais' },
 ];
 
 const app = document.getElementById('app')!;
