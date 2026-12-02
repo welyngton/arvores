@@ -145,8 +145,8 @@ export function mountTraversal(root: HTMLElement) {
           Só pré-ordem e pós-ordem, em geral, não.</p></div>
         <div class="card"><h3>Complexidade</h3><p>Todos são <b>O(n)</b> em tempo. A memória extra é <b>O(h)</b> nos recursivos
           (pilha) e <b>O(largura)</b> no por nível (fila).</p></div>
-        <div class="card"><h3>Ligação com grafos</h3><p>Pré-ordem é uma DFS na árvore; por nível é uma BFS.
-          Veja <a href="#/bfs">Busca em Largura</a> e <a href="#/dfs">Busca em Profundidade</a>.</p></div>
+        <div class="card"><h3>Também em tries</h3><p>Listar as palavras de uma <a href="#/trie">trie</a> em ordem alfabética é uma
+          pré-ordem que visita os filhos de A a Z.</p></div>
       </div>`,
   });
 }

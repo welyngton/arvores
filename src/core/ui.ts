@@ -57,7 +57,7 @@ export interface ExtraTab {
 
 /**
  * Painel com abas de linguagens. `extra` permite abas adicionais, como o
- * código original em C do trabalho de 2009 na página da busca em largura.
+ * uma versão original do código ao lado das implementações modernas.
  */
 export function codePanel(container: HTMLElement, code: CodeSet, extra: ExtraTab[] = []) {
   container.classList.add('code-panel');
